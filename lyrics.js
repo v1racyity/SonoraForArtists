@@ -92,6 +92,12 @@
     $("lyricsAudioClock").textContent=formatClock(cur)+" / "+formatClock(dur);
     $("lyricsSeek").value=dur?String(Math.round(cur/dur*1000)):0;
     $("lyricsPlayButton").textContent=audio.paused?"▶":"Ⅱ";
+    const lines=parseLines(editor.value);
+    let active=-1;
+    lines.forEach((line,i)=>{if(line.seconds!=null&&cur>=line.seconds)active=i;});
+    const nodes=preview.querySelectorAll(".lyric-line");
+    nodes.forEach((node,i)=>node.classList.toggle("playback-active",i===active));
+    if(active>=0&&nodes[active]&&audio.paused===false)nodes[active].scrollIntoView({block:"nearest",behavior:"smooth"});
   }
   function setAudio(file) {
     if(!file)return;
