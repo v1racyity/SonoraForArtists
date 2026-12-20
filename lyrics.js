@@ -97,7 +97,10 @@
     lines.forEach((line,i)=>{if(line.seconds!=null&&cur>=line.seconds)active=i;});
     const nodes=preview.querySelectorAll(".lyric-line");
     nodes.forEach((node,i)=>node.classList.toggle("playback-active",i===active));
-    if(active>=0&&nodes[active]&&audio.paused===false)nodes[active].scrollIntoView({block:"nearest",behavior:"smooth"});
+    if(active!==lastPreviewActive){
+      lastPreviewActive=active;
+      if(active>=0&&nodes[active]&&audio.paused===false)nodes[active].scrollIntoView({block:"nearest",behavior:"auto"});
+    }
   }
   function setAudio(file) {
     if(!file)return;
@@ -218,7 +221,9 @@
     if(e.code!=="Space"||e.repeat||!document.body.classList.contains("authenticated"))return;
     if(!document.getElementById("view-lyrics").classList.contains("active"))return;
     const tag=(document.activeElement?.tagName||"").toLowerCase();
-    if(["input","textarea","select","button"].includes(tag))return;
+    const focusedId=document.activeElement?.id||"";
+    if(["input","textarea","select"].includes(tag))return;
+    if(tag==="button"&&focusedId!=="lyricsMarkButton")return;
     e.preventDefault();markLine();
   });
   document.querySelector('[data-view="lyrics"]')?.addEventListener("click",()=>{if(!currentUser)loadAll();});
