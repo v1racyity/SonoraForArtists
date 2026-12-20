@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <section class="auth-gate" id="authGate">
@@ -83,8 +83,29 @@
             <div class="panel lyrics-editor">
               <div class="lyrics-panel-head"><div><span class="lyrics-kicker">РЕДАКТОР ТЕКСТА</span><h2>Новый текст</h2><p class="muted">Выбери трек и добавь слова песни.</p></div><span class="lyrics-equalizer">▥</span></div>
               <label class="lyrics-label" for="lyricsRelease">Релиз</label><select id="lyricsRelease" class="lyrics-select"><option value="">Загружаем твои релизы…</option></select>
-              <div class="lyrics-mode-row"><div><b>Синхронизация строк</b><small>Добавляй время в формате [00:12.50] перед каждой строкой.</small></div><span class="sync-pill">LRC · TIMECODES</span></div>
-              <textarea id="lyricsText" class="lyrics-textarea" spellcheck="false" placeholder="Напиши текст песни…&#10;&#10;Для синхронизации используй формат:&#10;[00:12.50]Первая строка песни&#10;[00:16.20]Вторая строка песни"></textarea>
+              <div class="lyrics-mode-row"><div><b>Текст и синхронизация</b><small>Добавь аудио и расставляй таймкоды по ходу воспроизведения.</small></div><span class="sync-pill">SONORA SYNC</span></div>
+              <textarea id="lyricsText" class="lyrics-textarea" spellcheck="false" placeholder="Вставь или напиши текст песни — каждая строка отдельно."></textarea>
+              <div class="sync-studio">
+                <div class="sync-upload-row">
+                  <label class="sync-file-label" for="lyricsAudioFile">＋ Добавить аудио</label><input id="lyricsAudioFile" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg">
+                  <span id="lyricsAudioName">WAV, MP3, M4A и другие аудиофайлы · до 50 МБ</span>
+                </div>
+                <audio id="lyricsAudio" preload="metadata"></audio>
+                <div class="sync-player">
+                  <button type="button" class="sync-play" id="lyricsPlayButton" aria-label="Воспроизвести">▶</button>
+                  <div class="sync-player-main"><div class="sync-player-top"><b id="lyricsTrackLabel">Аудио не загружено</b><span id="lyricsAudioClock">0:00 / 0:00</span></div><input id="lyricsSeek" type="range" min="0" max="1000" value="0" aria-label="Позиция воспроизведения"></div>
+                  <button type="button" class="sync-skip" id="lyricsBackButton">−5</button><button type="button" class="sync-skip" id="lyricsForwardButton">+5</button>
+                </div>
+                <div class="sync-tools">
+                  <label>Скорость <select id="lyricsPlaybackRate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+                  <button type="button" class="button" id="lyricsMarkButton">● Поставить таймкод</button>
+                  <button type="button" class="button button-outline" id="lyricsUndoButton">Сбросить строку</button>
+                  <button type="button" class="button button-outline" id="lyricsClearTimesButton">Очистить таймкоды</button>
+                </div>
+                <p class="sync-shortcut">Подсказка: нажимай <kbd>Пробел</kbd>, чтобы отметить начало следующей строки. Можно выбрать строку вручную.</p>
+                <div id="lyricsSyncLines" class="sync-lines"><div class="sync-empty">Добавь текст, чтобы начать синхронизацию.</div></div>
+                <div class="sync-import-row"><label class="sync-file-label secondary" for="lyricsImportFile">Импорт LRC / TTML / TXT</label><input id="lyricsImportFile" type="file" accept=".lrc,.ttml,.xml,.txt,text/plain,application/xml"><button type="button" class="button button-outline" id="lyricsExportButton">Экспорт LRC ↓</button></div>
+              </div>
               <div class="lyrics-editor-footer"><span id="lyricsCount">0 строк · 0 символов</span><span id="lyricsSaveState" role="status">Изменения не сохранены</span></div>
               <div class="lyrics-actions"><button type="button" class="button button-outline" id="lyricsPreviewButton">Предпросмотр</button><button type="button" class="button" id="lyricsSaveButton">Сохранить текст</button></div>
               <p class="lyrics-hint">Текст сохраняется в твоём аккаунте и привязывается к выбранному релизу. Его можно будет использовать в SONORA MUSIC после публикации.</p>
@@ -105,6 +126,6 @@
   <script src="supabase-config.js?v=1"></script>
   <script src="app.js?v=2"></script>
   <script src="auth.js?v=1"></script>
-  <script src="lyrics.js?v=1"></script>
+  <script src="lyrics.js?v=2"></script>
 </body>
 </html>
