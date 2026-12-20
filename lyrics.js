@@ -4,7 +4,7 @@
   const releaseSelect = $("lyricsRelease"), editor = $("lyricsText"), preview = $("lyricsPreview");
   const library = $("lyricsLibrary"), saveButton = $("lyricsSaveButton"), audio = $("lyricsAudio");
   let releases = [], savedLyrics = [], currentUser = null, loadedReleaseId = "", loading = false;
-  let audioUrl = "", syncLines = [], syncTimes = [], activeLine = 0, selectedLine = -1;
+  let audioUrl = "", syncLines = [], syncTimes = [], activeLine = 0, selectedLine = -1, lastPreviewActive = -2;
 
   function parseLines(value) {
     return value.split(/\r?\n/).map(raw => {
