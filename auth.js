@@ -49,7 +49,7 @@
         const { data, error } = await client.auth.signUp({
           email: email.value.trim(),
           password: password.value,
-          options: { data: { artist_name: name } }
+          options: { data: { artist_name: name }, emailRedirectTo: "https://v1racyity.github.io/SonoraForArtists/" }
         });
         if (error) throw error;
         if (data.session) {
