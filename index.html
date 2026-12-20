@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <title>Sonora For Artists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Sonora For Artists">
+        <span class="brand-mark">S</span><span>SONORA<span class="brand-light"> FOR ARTISTS</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>Обзор</button>
+        <button class="nav-item" data-view="releases"><span class="nav-icon">▤</span>Мои релизы</button>
+        <button class="nav-item" data-view="upload"><span class="nav-icon">＋</span>Загрузить релиз</button>
+        <button class="nav-item" data-view="lyrics"><span class="nav-icon">≡</span>Тексты песен</button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span>Статистика</button>
+        <button class="nav-item" data-view="finance"><span class="nav-icon">◇</span>Финансы</button>
+      </nav>
+      <div class="workspace-label second-label">ACCOUNT</div>
+      <nav class="nav">
+        <button class="nav-item" data-view="profile"><span class="nav-icon">◎</span>Профиль артиста</button>
+        <button class="nav-item" data-view="support"><span class="nav-icon">?</span>Поддержка</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-dot"></div><strong>Твоя музыка — твой мир.</strong><p>Управляй релизами в одном месте.</p></div>
+        <div class="account-row"><div class="avatar">A</div><div class="account-copy"><strong>Артист</strong><span>Аккаунт Sonora</span></div><button class="more" id="accountButton" aria-label="Настройки аккаунта">···</button></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumb">SONORA <span>/</span> <b id="pageCrumb">Обзор</b></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Кабинет артиста</span><button class="icon-button" aria-label="Уведомления">♧</button><div class="avatar small">A</div></div>
+      </header>
+      <div class="content">
+        <section class="view active" id="view-overview">
+          <div class="welcome-row"><div><div class="eyebrow">ТВОЯ МУЗЫКАЛЬНАЯ СТУДИЯ</div><h1>Добро пожаловать<span class="accent">.</span></h1><p class="muted">Всё для твоих релизов, статистики и развития — в одном кабинете.</p></div><div class="welcome-orb"><span>SONORA</span><b>♪</b></div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Всего релизов</span><span class="stat-icon">▤</span></div><strong>—</strong><small>Появится после подключения аккаунта</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Прослушивания</span><span class="stat-icon">♫</span></div><strong>—</strong><small>Данные статистики пока не подключены</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Доход</span><span class="stat-icon">◇</span></div><strong>—</strong><small>Финансовые отчёты появятся здесь</small></article>
+          </div>
+          <div class="section-heading"><div><h2>Быстрые действия</h2><p class="muted">Начни работу с кабинетом</p></div></div>
+          <div class="actions-grid">
+            <button class="action-card primary-action" data-go="upload"><span class="action-symbol">＋</span><span><b>Отправить релиз</b><small>Сингл, EP или альбом</small></span><span class="arrow">↗</span></button>
+            <button class="action-card" data-go="lyrics"><span class="action-symbol">≡</span><span><b>Добавить текст</b><small>Текст и синхронизация строк</small></span><span class="arrow">↗</span></button>
+            <button class="action-card" data-go="profile"><span class="action-symbol">◎</span><span><b>Заполнить профиль</b><small>Фото и информация об артисте</small></span><span class="arrow">↗</span></button>
+          </div>
+          <div class="bottom-grid"><article class="panel"><div class="panel-head"><div><h2>Последние релизы</h2><p class="muted">Статус отправленных релизов</p></div><button class="text-button" data-go="releases">Все релизы ↗</button></div><div class="empty-state"><div class="empty-art">♫</div><b>Пока здесь тихо</b><p>Твои релизы появятся здесь после отправки и подключения кабинета.</p><button class="button button-outline" data-go="upload">Загрузить первый релиз</button></div></article><article class="panel notice-panel"><div class="panel-head"><div><h2>Важно знать</h2><p class="muted">Перед отправкой музыки</p></div><span class="notice-icon">✦</span></div><div class="notice-item"><span class="notice-check">✓</span><div><b>Проверь права</b><p>Убедись, что у тебя есть права на аудио, обложку и все материалы релиза.</p></div></div><div class="notice-item"><span class="notice-check">✓</span><div><b>Подготовь материалы</b><p>Обложка, аудиофайл и корректные данные ускорят проверку.</p></div></div></article></div>
+        </section>
+        <section class="view" id="view-releases"><div class="page-title"><div class="eyebrow">КАТАЛОГ</div><h1>Мои релизы<span class="accent">.</span></h1><p class="muted">Следи за статусом и управляй отправленной музыкой.</p></div><div class="panel"><div class="empty-state large"><div class="empty-art">▤</div><b>Релизов пока нет</b><p>Когда ты отправишь музыку через кабинет, здесь появятся релизы и статусы модерации.</p><button class="button" data-go="upload">＋ Отправить релиз</button></div></div></section>
+        <section class="view" id="view-upload"><div class="page-title"><div class="eyebrow">НОВАЯ МУЗЫКА</div><h1>Загрузить релиз<span class="accent">.</span></h1><p class="muted">Подготовь релиз к отправке на модерацию SonoraLab.</p></div><div class="panel upload-intro"><div class="upload-icon">↑</div><div><h2>Загрузка релизов скоро откроется</h2><p class="muted">Следующим этапом подключим форму релиза, загрузку аудио и обложки, метаданные и отправку на модерацию в SonoraLab.</p></div></div><div class="steps-grid"><div class="step"><span>01</span><b>Информация</b><small>Название, артисты, жанр</small></div><div class="step"><span>02</span><b>Материалы</b><small>Аудио и обложка</small></div><div class="step"><span>03</span><b>Проверка</b><small>Права и метаданные</small></div><div class="step"><span>04</span><b>Модерация</b><small>Проверка SonoraLab</small></div></div></section>
+        <section class="view" id="view-lyrics"><div class="page-title"><div class="eyebrow">SONORA LYRICS</div><h1>Тексты песен<span class="accent">.</span></h1><p class="muted">Добавляй тексты и синхронизируй строки с музыкой.</p></div><div class="panel"><div class="empty-state large"><div class="empty-art">≡</div><b>Текстов пока нет</b><p>Здесь можно будет добавить текст к своему треку и расставить таймкоды для построчного отображения в SONORA MUSIC.</p></div></div></section>
+        <section class="view" id="view-analytics"><div class="page-title"><div class="eyebrow">INSIGHTS</div><h1>Статистика<span class="accent">.</span></h1><p class="muted">Изучай прослушивания и динамику аудитории.</p></div><div class="panel"><div class="empty-state large"><div class="empty-art">▥</div><b>Статистика появится здесь</b><p>Подключим аналитику после настройки общей базы релизов и источников данных SONORA MUSIC.</p></div></div></section>
+        <section class="view" id="view-finance"><div class="page-title"><div class="eyebrow">ROYALTIES</div><h1>Финансы<span class="accent">.</span></h1><p class="muted">Отчёты, начисления и история выплат.</p></div><div class="panel"><div class="empty-state large"><div class="empty-art">◇</div><b>Финансовых отчётов пока нет</b><p>Когда будет подключена отчётность, здесь отобразятся начисления и доступные выплаты.</p></div></div></section>
+        <section class="view" id="view-profile"><div class="page-title"><div class="eyebrow">ARTIST IDENTITY</div><h1>Профиль артиста<span class="accent">.</span></h1><p class="muted">Управляй публичной информацией о себе.</p></div><div class="panel profile-placeholder"><div class="profile-avatar">A</div><div><h2>Твой профиль</h2><p class="muted">После подключения авторизации здесь можно будет изменить имя артиста, описание, фотографию и ссылки на социальные сети.</p><span class="status-pill muted-pill">Ожидает подключения аккаунта</span></div></div></section>
+        <section class="view" id="view-support"><div class="page-title"><div class="eyebrow">WE ARE HERE</div><h1>Поддержка<span class="accent">.</span></h1><p class="muted">Помощь по релизам и работе кабинета.</p></div><div class="support-grid"><article class="panel"><div class="support-icon">✉</div><h2>Напиши нам</h2><p class="muted">Если возник вопрос по релизу, кабинету или сотрудничеству — команда SonoraLab поможет разобраться.</p><a class="button button-outline" href="mailto:labsonoradigital@gmail.com">Связаться с поддержкой ↗</a></article><article class="panel"><div class="support-icon">?</div><h2>Перед обращением</h2><p class="muted">Укажи имя артиста, название релиза и подробно опиши проблему. Не отправляй пароли и секретные ключи.</p></article></div></section>
+        <footer>© 2026 SONORA MUSIC · SONORA FOR ARTISTS <span>Создано для артистов.</span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
