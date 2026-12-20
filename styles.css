@@ -137,3 +137,51 @@ footer{border-top:1px solid rgba(160,205,207,.08);margin-top:30px;padding-top:22
 .lyrics-library-item button{border:1px solid #69e5d52b;border-radius:8px;padding:8px 10px;background:#69e5d50b;color:#8cecdf;font-size:9px;cursor:pointer}
 @media(max-width:900px){.lyrics-layout{grid-template-columns:1fr}.lyrics-preview-panel{min-height:0}.lyrics-preview{min-height:240px}}
 @media(max-width:520px){.lyrics-editor,.lyrics-preview-panel,.lyrics-library{padding:16px}.lyrics-mode-row{align-items:flex-start;flex-direction:column}.lyrics-textarea{min-height:250px}.lyrics-actions{display:grid;grid-template-columns:1fr 1fr}.lyrics-actions .button{width:100%;font-size:10px;padding:10px 7px}.lyrics-editor-footer{font-size:8px}}
+
+
+/* Sonora Sync Studio */
+.sync-studio{margin-top:16px;padding:15px;border:1px solid rgba(105,229,213,.16);border-radius:14px;background:linear-gradient(145deg,#0b171b,#091116)}
+.sync-upload-row,.sync-import-row{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.sync-upload-row input,.sync-import-row input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.sync-file-label{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:9px 13px;border:1px solid #69e5d54d;border-radius:9px;background:#69e5d510;color:#8cecdf;font-size:10px;font-weight:700;cursor:pointer}
+.sync-file-label.secondary{background:transparent}
+.sync-upload-row>span{min-width:0;flex:1;color:#82959b;font-size:9px;overflow-wrap:anywhere}
+.sync-player{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border:1px solid rgba(159,205,203,.1);border-radius:11px;background:#080f14}
+.sync-play{width:38px;height:38px;flex:none;border:0;border-radius:11px;background:linear-gradient(135deg,#83f0e2,#4bd5c5);color:#071614;font-size:15px;cursor:pointer}
+.sync-player-main{min-width:0;flex:1}
+.sync-player-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sync-player-top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dce9e8;font-size:10px}
+.sync-player-top span{flex:none;color:#8cecdf;font-size:9px;font-variant-numeric:tabular-nums}
+#lyricsSeek{display:block;width:100%;height:4px;accent-color:#69e5d5;cursor:pointer}
+.sync-skip{border:1px solid #ffffff16;border-radius:8px;background:#ffffff08;color:#c5d5d4;padding:8px 7px;font-size:9px;cursor:pointer}
+.sync-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sync-tools label{display:flex;align-items:center;gap:6px;color:#91a1a8;font-size:9px}
+.sync-tools select{padding:8px;border:1px solid #ffffff1b;border-radius:8px;background:#101b20;color:#eaf4f3;font-size:10px}
+.sync-tools .button{min-height:34px;padding:8px 10px;font-size:9px}
+.sync-shortcut{margin:11px 0;color:#7f9298;font-size:9px;line-height:1.6}
+.sync-shortcut kbd{padding:3px 6px;border:1px solid #ffffff24;border-radius:5px;color:#c9dcda;background:#ffffff08}
+.sync-lines{display:grid;gap:5px;max-height:330px;overflow:auto;padding:5px 3px 5px 0;scrollbar-width:thin;scrollbar-color:#315c59 transparent}
+.sync-line{display:grid;grid-template-columns:24px 84px minmax(0,1fr);align-items:center;gap:8px;width:100%;padding:9px 10px;text-align:left;border:1px solid transparent;border-radius:8px;background:#ffffff04;color:#c7d5d4;cursor:pointer}
+.sync-line>small{color:#667a80;font-size:8px;font-variant-numeric:tabular-nums}
+.sync-line-time{color:#7d9298;font-size:9px;font-variant-numeric:tabular-nums}
+.sync-line-copy{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.sync-line.current{border-color:#69e5d53d;background:#69e5d510}
+.sync-line.chosen{box-shadow:inset 2px 0 #69e5d5}
+.sync-line.marked .sync-line-time{color:#69e5d5}
+.sync-line.marked .sync-line-copy{color:#edf8f7}
+.sync-empty{padding:20px 10px;text-align:center;color:#71858b;font-size:10px}
+.sync-import-row{justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff10}
+.sync-import-row .button{min-height:35px;font-size:9px}
+@media(max-width:520px){
+ .sync-studio{padding:11px;margin-left:-2px;margin-right:-2px}
+ .sync-player{gap:7px;padding:9px}
+ .sync-play{width:35px;height:35px}
+ .sync-player-top{flex-direction:column;gap:3px}
+ .sync-tools{display:grid;grid-template-columns:1fr 1fr}
+ .sync-tools label{grid-column:1/-1}
+ .sync-tools .button{width:100%;min-height:38px}
+ .sync-line{grid-template-columns:20px 75px minmax(0,1fr);gap:6px;padding:9px 7px}
+ .sync-line-copy{font-size:9px}
+ .sync-import-row{align-items:stretch}
+ .sync-import-row>*{flex:1;text-align:center}
+}
