@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <section class="auth-gate" id="authGate">
@@ -76,7 +76,22 @@
         </section>
         <section class="view" id="view-releases"><div class="page-title"><div class="eyebrow">КАТАЛОГ</div><h1>Мои релизы<span class="accent">.</span></h1><p class="muted">Следи за статусом и управляй отправленной музыкой.</p></div><div class="panel"><div class="empty-state large"><div class="empty-art">▤</div><b>Релизов пока нет</b><p>Когда ты отправишь музыку через кабинет, здесь появятся релизы и статусы модерации.</p><button class="button" data-go="upload">＋ Отправить релиз</button></div></div></section>
         <section class="view" id="view-upload"><div class="page-title"><div class="eyebrow">НОВАЯ МУЗЫКА</div><h1>Загрузить релиз<span class="accent">.</span></h1><p class="muted">Подготовь релиз к отправке на модерацию SonoraLab.</p></div><div class="panel upload-intro"><div class="upload-icon">↑</div><div><h2>Загрузка релизов скоро откроется</h2><p class="muted">Следующим этапом подключим форму релиза, загрузку аудио и обложки, метаданные и отправку на модерацию в SonoraLab.</p></div></div><div class="steps-grid"><div class="step"><span>01</span><b>Информация</b><small>Название, артисты, жанр</small></div><div class="step"><span>02</span><b>Материалы</b><small>Аудио и обложка</small></div><div class="step"><span>03</span><b>Проверка</b><small>Права и метаданные</small></div><div class="step"><span>04</span><b>Модерация</b><small>Проверка SonoraLab</small></div></div></section>
-        <section class="view" id="view-lyrics"><div class="page-title"><div class="eyebrow">SONORA LYRICS</div><h1>Тексты песен<span class="accent">.</span></h1><p class="muted">Добавляй тексты и синхронизируй строки с музыкой.</p></div><div class="panel"><div class="empty-state large"><div class="empty-art">≡</div><b>Текстов пока нет</b><p>Здесь можно будет добавить текст к своему треку и расставить таймкоды для построчного отображения в SONORA MUSIC.</p></div></div></section>
+        <section class="view" id="view-lyrics">
+          <div class="page-title"><div class="eyebrow">SONORA LYRICS STUDIO</div><h1>Тексты песен<span class="accent">.</span></h1><p class="muted">Добавляй тексты к своим релизам и синхронизируй каждую строку.</p></div>
+          <div class="lyrics-layout">
+            <div class="panel lyrics-editor">
+              <div class="lyrics-panel-head"><div><span class="lyrics-kicker">РЕДАКТОР ТЕКСТА</span><h2>Новый текст</h2><p class="muted">Выбери трек и добавь слова песни.</p></div><span class="lyrics-equalizer">▥</span></div>
+              <label class="lyrics-label" for="lyricsRelease">Релиз</label><select id="lyricsRelease" class="lyrics-select"><option value="">Загружаем твои релизы…</option></select>
+              <div class="lyrics-mode-row"><div><b>Синхронизация строк</b><small>Добавляй время в формате [00:12.50] перед каждой строкой.</small></div><span class="sync-pill">LRC · TIMECODES</span></div>
+              <textarea id="lyricsText" class="lyrics-textarea" spellcheck="false" placeholder="Напиши текст песни…&#10;&#10;Для синхронизации используй формат:&#10;[00:12.50]Первая строка песни&#10;[00:16.20]Вторая строка песни"></textarea>
+              <div class="lyrics-editor-footer"><span id="lyricsCount">0 строк · 0 символов</span><span id="lyricsSaveState" role="status">Изменения не сохранены</span></div>
+              <div class="lyrics-actions"><button type="button" class="button button-outline" id="lyricsPreviewButton">Предпросмотр</button><button type="button" class="button" id="lyricsSaveButton">Сохранить текст</button></div>
+              <p class="lyrics-hint">Текст сохраняется в твоём аккаунте и привязывается к выбранному релизу. Его можно будет использовать в SONORA MUSIC после публикации.</p>
+            </div>
+            <aside class="panel lyrics-preview-panel"><div class="lyrics-panel-head"><div><span class="lyrics-kicker">LIVE PREVIEW</span><h2>Предпросмотр</h2><p class="muted">Так будут выглядеть строки с таймкодами.</p></div><span class="preview-dot"></span></div><div id="lyricsPreview" class="lyrics-preview"><div class="lyrics-preview-empty"><span>♫</span><b>Твой текст появится здесь</b><small>Добавь строки слева, чтобы увидеть предпросмотр.</small></div></div><div class="lyrics-legend"><span><i class="legend-dot"></i>Строки с таймкодом</span><span><i class="legend-dot muted-dot"></i>Обычный текст</span></div></aside>
+          </div>
+          <div class="panel lyrics-library"><div class="panel-head"><div><h2>Мои тексты</h2><p class="muted">Сохранённые тексты песен</p></div><button type="button" class="text-button" id="lyricsReloadButton">Обновить ↻</button></div><div id="lyricsLibrary" class="lyrics-library-list"><div class="lyrics-library-empty">Загружаем сохранённые тексты…</div></div></div>
+        </section>
         <section class="view" id="view-analytics"><div class="page-title"><div class="eyebrow">INSIGHTS</div><h1>Статистика<span class="accent">.</span></h1><p class="muted">Изучай прослушивания и динамику аудитории.</p></div><div class="panel"><div class="empty-state large"><div class="empty-art">▥</div><b>Статистика появится здесь</b><p>Подключим аналитику после настройки общей базы релизов и источников данных SONORA MUSIC.</p></div></div></section>
         <section class="view" id="view-finance"><div class="page-title"><div class="eyebrow">ROYALTIES</div><h1>Финансы<span class="accent">.</span></h1><p class="muted">Отчёты, начисления и история выплат.</p></div><div class="panel"><div class="empty-state large"><div class="empty-art">◇</div><b>Финансовых отчётов пока нет</b><p>Когда будет подключена отчётность, здесь отобразятся начисления и доступные выплаты.</p></div></div></section>
         <section class="view" id="view-profile"><div class="page-title"><div class="eyebrow">ARTIST IDENTITY</div><h1>Профиль артиста<span class="accent">.</span></h1><p class="muted">Управляй публичной информацией о себе.</p></div><div class="panel profile-placeholder"><div class="profile-avatar">A</div><div><h2>Твой профиль</h2><p class="muted">После подключения авторизации здесь можно будет изменить имя артиста, описание, фотографию и ссылки на социальные сети.</p><span class="status-pill muted-pill">Ожидает подключения аккаунта</span></div></div></section>
@@ -85,6 +100,6 @@
       </div>
     </main>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="supabase-config.js?v=1"></script>\n  <script src="app.js?v=2"></script>\n  <script src="auth.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="supabase-config.js?v=1"></script>\n  <script src="app.js?v=2"></script>\n  <script src="auth.js?v=1"></script>\n  <script src="lyrics.js?v=1"></script>
 </body>
 </html>
