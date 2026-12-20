@@ -185,3 +185,5 @@ footer{border-top:1px solid rgba(160,205,207,.08);margin-top:30px;padding-top:22
  .sync-import-row{align-items:stretch}
  .sync-import-row>*{flex:1;text-align:center}
 }
+
+.lyric-line.playback-active{background:linear-gradient(90deg,rgba(105,229,213,.2),rgba(105,229,213,.045));border-left:3px solid #69e5d5;color:#f4fffd;transform:translateX(2px);transition:background .18s,border-color .18s}
